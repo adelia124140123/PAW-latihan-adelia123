@@ -55,7 +55,7 @@ def tambah(m: MatkulIn):
     for d in DATA:
         if d["kode"] == m.kode:
             raise HTTPException(status_code=409, detail="Kode sudah ada")
-    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    baru = {"id": max((d["id"] for d in DATA), default=0) + 1, **m.model_dump()}
     DATA.append(baru)
     return baru
 
@@ -65,4 +65,13 @@ def ubah(kode: str, m: MatkulIn):
         if d["kode"] == kode:
             d.update(m.model_dump())
             return d
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus(kode: str):
+    for i, d in enumerate(DATA):
+        if d["kode"] == kode:
+            DATA.pop(i)
+            return
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")

@@ -9,3 +9,11 @@ FROM mahasiswa m, matkul mk
 WHERE m.nim = '124140123'
   AND mk.kode IN ('IF25-22014', 'IF25-21012', 'IF25-21020')
 ON CONFLICT DO NOTHING;
+
+-- Bagian 1 soal 3
+SELECT m.nim, m.nama AS mahasiswa, mk.kode, mk.nama AS matkul, mk.sks
+FROM krs k
+JOIN mahasiswa m ON m.id = k.mahasiswa_id
+JOIN matkul mk ON mk.id = k.matkul_id
+WHERE k.semester = 3
+ORDER BY m.nama, mk.nama;

@@ -1,5 +1,5 @@
 INSERT INTO mahasiswa (nim, nama) VALUES
-  ('124140101', 'Rani'), ('124140102', 'Bima'), ('124150103', 'Sari');
+  ('124140101', 'Rama'), ('124140102', 'Dewangga'), ('124150103', 'Gilang');
 INSERT INTO matkul (kode, nama, sks) VALUES
   ('IF25-22014', 'Pengembangan Aplikasi Web', 3),
   ('IF25-22017', 'Pengembangan Aplikasi Mobile', 3),

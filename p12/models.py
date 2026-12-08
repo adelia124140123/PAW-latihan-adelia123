@@ -10,3 +10,4 @@ class Matkul(Base):                                  # class mewakili tabel
     kode: Mapped[str] = mapped_column(String(12), unique=True)  # harus unik
     nama: Mapped[str]                                # wajib diisi
     sks: Mapped[int]                                 # wajib diisi
+    deskripsi: Mapped[str | None]            # teks, boleh kosong

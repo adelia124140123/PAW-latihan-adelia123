@@ -28,3 +28,11 @@ def daftar_matkul(sks: int | None = None, batas: int = 8):
     if sks is not None:
         hasil = [m for m in hasil if m["sks"] == sks]
     return hasil[:batas]
+
+# TODO 2: GET /matkul/{kode}, 404 bila tidak ada
+@app.get("/matkul/{kode}")
+def detail_matkul(kode: str):
+    for m in DATA:
+        if m["kode"] == kode:
+            return m
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")

@@ -58,3 +58,11 @@ def tambah(m: MatkulIn):
     baru = {"id": len(DATA) + 1, **m.model_dump()}
     DATA.append(baru)
     return baru
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah(kode: str, m: MatkulIn):
+    for d in DATA:
+        if d["kode"] == kode:
+            d.update(m.model_dump())
+            return d
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")

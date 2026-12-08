@@ -11,10 +11,10 @@ app.add_middleware(
 )
 
 DATA: list[dict] = [
-    {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
-    {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
-    {"kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
-    {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
+    {"id": 1, "kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
+    {"id": 2, "kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
+    {"id": 3, "kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
+    {"id": 4, "kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
 
 @app.get("/")
@@ -49,3 +49,12 @@ class MatkulIn(BaseModel):
 
 class MatkulOut(MatkulIn):
     id: int
+
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah(m: MatkulIn):
+    for d in DATA:
+        if d["kode"] == m.kode:
+            raise HTTPException(status_code=409, detail="Kode sudah ada")
+    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    DATA.append(baru)
+    return baru
